@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="studio">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StillForm — Meditation, Mobility, Pilates &amp; Strength</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3d4a3d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="StillForm" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="editorial-theme.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- Compact Tablet & Mobile Header + One-Tap Pill Nav -->
+  <div class="mobile-bar">
+    <div class="mobile-bar-top">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <span class="mobile-brand">StillForm</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;">
+        <button type="button" class="btn-secondary btn-sm" id="mobileBreatheBtn">Breathe</button>
+        <button type="button" class="btn-primary btn-sm" id="mobileQuickLogBtn">+ Log</button>
+      </div>
+    </div>
+    <nav class="tablet-nav-strip" id="tabletNavStrip" aria-label="Tablet navigation">
+      <button type="button" class="tablet-nav-pill active" data-view="today">Today</button>
+      <button type="button" class="tablet-nav-pill" data-view="studio">YouTube</button>
+      <button type="button" class="tablet-nav-pill" data-view="posters">Posters</button>
+      <button type="button" class="tablet-nav-pill" data-view="trainer">Trainer</button>
+      <button type="button" class="tablet-nav-pill" data-view="health">Health</button>
+      <button type="button" class="tablet-nav-pill" data-view="log">Log</button>
+    </nav>
+  </div>
+
+  <div class="sidebar-scrim hidden" id="sidebarScrim"></div>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <a href="#today" class="brand-lockup" data-nav="today">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="6" r="2.3"></circle>
+              <path d="M5 19h14"></path>
+              <path d="M7.5 16c1.5-3.2 7.5-3.2 9 0"></path>
+              <path d="M12 8.8v4.5"></path>
+              <path d="M7.5 11.4c1.6-.9 3.1-1.3 4.5-1.3s2.9.4 4.5 1.3"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">StillForm</div>
+            <div class="brand-sub">Stillness · Mobility · Strength</div>
+          </div>
+        </a>
+
+        <nav class="nav-list" id="navList">
+          <button type="button" class="nav-item active" data-view="today">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Today</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="studio">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </span>
+            <span class="nav-label">YouTube Queue</span>
+            <span class="nav-count" id="navCountQueue">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="posters">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </span>
+            <span class="nav-label">Wall Posters</span>
+            <span class="nav-count">3</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="trainer">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20V10"></path>
+                <path d="M18 20V4"></path>
+                <path d="M6 20v-4"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Personal Trainer</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="health">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </span>
+            <span class="nav-label">Fitbit &amp; Health</span>
+            <span class="nav-count" id="navHealthStatus">Ready</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="log">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+            </span>
+            <span class="nav-label">Activity Log</span>
+            <span class="nav-count" id="navCountLog">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-streak-card">
+          <div class="sidebar-streak-top">
+            <span class="sidebar-streak-label">Weekly Rhythm</span>
+            <span class="sidebar-streak-val" id="sidebarGoalPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarGoalFill" style="width: 0%"></div>
+          </div>
+          <div class="sidebar-streak-sub" id="sidebarGoalSub">0 of 180 min this week</div>
+        </div>
+        <button type="button" class="btn-primary" id="sidebarLogBtn" style="width:100%;">+ Log Activity</button>
+        <button type="button" class="btn-secondary btn-sm" id="sidebarTimerBtn" style="width:100%;">Guided Breathe &amp; Timer</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-area" id="mainArea">
+
+      <!-- ==================== VIEW 1: TODAY (CALM STUDIO DASHBOARD) ==================== -->
+      <section class="view-panel" id="view-today">
+        <div class="studio-hero">
+          <div class="studio-hero-copy">
+            <div>
+              <div class="studio-hero-date" id="todayDateLabel">Tuesday</div>
+              <h1 class="studio-hero-title" id="todayGreeting">Good morning in the studio.</h1>
+              <p class="studio-hero-msg" id="todayCoachNote">
+                Five minutes of quiet breath, a few unhurried floor stretches, and steady movement build more lasting strength than rushing ever will.
+              </p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn-primary" id="heroStartQueueBtn">Play My YouTube Queue</button>
+              <button type="button" class="btn-secondary" id="heroOpenPostersBtn">Quick-Glance Posters</button>
+              <button type="button" class="btn-ghost" id="heroBreatheBtn">5-Min Breathe</button>
+            </div>
+          </div>
+          <div class="studio-hero-photo">
+            <img id="heroStudioImg" src="assets/studio-leg-circle.jpg" alt="Sunlit studio mat practice overlooking warm hills" />
+            <button type="button" class="studio-photo-switch" id="heroPhotoSwitchBtn" title="Switch studio photograph">Switch View</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-grid-3">
+          <div class="kpi-card">
+            <div class="kpi-label">This Week</div>
+            <div class="kpi-value" id="kpiWeekMins">0 min</div>
+            <div class="kpi-sub" id="kpiWeekGoalSub">Goal: 180 min / week</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Steady Rhythm</div>
+            <div class="kpi-value" id="kpiStreak">0 days</div>
+            <div class="kpi-sub" id="kpiStreakSub">Consistency over intensity</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">YouTube Queue</div>
+            <div class="kpi-value" id="kpiQueueCount">0 videos</div>
+            <div class="kpi-sub" id="kpiQueueMins">Ready in your chosen order</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="stack-gap">
+            <!-- Today's Scheduled Routine -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker" id="todayDayKicker">Today's Plan</div>
+                  <h2 class="card-title">Scheduled Routine</h2>
+                </div>
+                <button type="button" class="btn-secondary btn-sm" data-goto="trainer">Edit Routine</button>
+              </div>
+              <div class="routine-block-list" id="todayRoutineList"></div>
+            </div>
+
+            <!-- Quick-Glance Wall Posters Preview Strip -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker">Reference Sheets</div>
+                  <h2 class="card-title">Studio Wall Posters</h2>
+                </div>
+                <button type="button" class="btn-ghost btn-sm" data-goto="posters">Open All Posters &rarr;</button>
+              </div>
+              <div class="form-grid-3" id="todayPosterCards"></div>
+            </div>
+          </div>
+
+          <div class="stack-gap">
+            <!-- 1-Tap Quick Log -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker">Effortless Capture</div>
+                  <h2 class="card-title">Quick Log</h2>
+                </div>
+                <button type="button" class="btn-ghost btn-sm" id="dashCustomLogBtn">Custom Entry</button>
+              </div>
+              <div class="quick-log-grid" id="quickLogGrid"></div>
+            </div>
+
+            <!-- Calm Collapsible: Coach Pulse & Recent Sessions -->
+            <details class="calm-disclosure">
+              <summary class="calm-disclosure-sum">
+                <span>Coach Notes &amp; Recent Activity</span>
+                <span class="calm-disclosure-hint">Expand</span>
+              </summary>
+              <div class="calm-disclosure-body stack-gap">
+                <div>
+                  <div class="card-kicker" style="margin-bottom:6px;">Personal Trainer</div>
+                  <div id="dashCoachPulse"></div>
+                  <div id="dashHealthStrip" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ed-line);"></div>
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                    <div class="card-kicker" style="margin-bottom:0;">Recent Sessions</div>
+                    <button type="button" class="btn-ghost btn-xs" data-goto="log">All Logs &rarr;</button>
+                  </div>
+                  <div id="dashRecentLogs"></div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: YOUTUBE QUEUE & STUDIO ==================== -->
+      <section class="view-panel hidden" id="view-studio">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Video Studio &amp; Custom Order</div>
+            <h1 class="page-title">YouTube Queue</h1>
+            <p class="page-subtitle">
+              Arrange your meditation, stretching, floor pilates, barbell, and bike videos in the exact sequence you want to move through today.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-secondary" id="newPlaylistBtn">+ New Sequence</button>
+            <button type="button" class="btn-primary" id="playNextBtn">Next in Order &rarr;</button>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Left: Distraction-Free Video Stage + Live Timer -->
+          <div class="video-stage">
+            <div class="video-aspect" id="videoAspectBox">
+              <div class="video-empty" id="videoEmptyState">
+                <div style="font-family:var(--font-display);font-size:1.2rem;">Select any video in your queue to begin.</div>
+                <div style="font-size:0.84rem;opacity:0.75;">Your watch timer will track duration so you can log in one tap.</div>
+              </div>
+            </div>
+
+            <div class="video-stage-bar">
+              <div>
+                <div id="nowPlayingBadge"></div>
+                <h2 class="video-now-title" id="nowPlayingTitle">Ready to begin</h2>
+                <div class="video-now-meta" id="nowPlayingMeta">Choose a video from the queue on the right.</div>
+              </div>
+              <div class="header-actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm hidden" id="openYoutubeExternalBtn">Open on YouTube &#8599;</a>
+                <button type="button" class="btn-primary btn-sm" id="completeAndLogVideoBtn">Complete &amp; Log</button>
+              </div>
+            </div>
+
+            <div class="video-session-strip">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div>
+                  <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ed-ink-muted);font-weight:600;">Session Timer</div>
+                  <div class="session-clock" id="studioTimerClock">00:00</div>
+                </div>
+                <div class="header-actions">
+                  <button type="button" class="btn-secondary btn-xs" id="studioTimerToggleBtn">Start</button>
+                  <button type="button" class="btn-ghost btn-xs" id="studioTimerResetBtn">Reset</button>
+                </div>
+              </div>
+              <label style="display:flex;align-items:center;gap:7px;font-size:0.8rem;color:var(--ed-ink-secondary);cursor:pointer;">
+                <input type="checkbox" id="autoAdvanceToggle" checked style="width:auto;" />
+                Auto-advance to next video when logged
+              </label>
+            </div>
+          </div>
+
+          <!-- Right: Reorderable Viewing Queue -->
+          <div class="queue-panel">
+            <div class="queue-header">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div>
+                  <div class="card-kicker">Viewing Order</div>
+                  <h2 class="card-title" id="activePlaylistHeading">Morning Calm &amp; Pilates</h2>
+                </div>
+                <span class="poster-meta-chip" id="queueTotalDuration">0 min total</span>
+              </div>
+              <div class="playlist-tabs" id="playlistTabs"></div>
+              <div style="font-size:0.74rem;color:var(--ed-ink-muted);margin-top:8px;">
+                Drag any video row or use &uarr; / &darr; arrows to set your viewing order.
+              </div>
+            </div>
+            <div class="queue-list" id="videoQueueList"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible: Add Any YouTube Video (keeps video player screen uncluttered) -->
+        <details class="calm-disclosure" style="margin-top:18px;">
+          <summary class="calm-disclosure-sum">
+            <span>+ Add a YouTube Video to Your Queue</span>
+            <span class="calm-disclosure-hint">Paste URL or browse</span>
+          </summary>
+          <div class="calm-disclosure-body">
+            <form id="addVideoForm" class="add-video-grid">
+              <div class="field">
+                <label for="ytUrlInput">YouTube URL or Video ID</label>
+                <input type="text" id="ytUrlInput" placeholder="https://www.youtube.com/watch?v=..." required />
+              </div>
+              <div class="field">
+                <label for="ytTitleInput">Title (auto-fills from YouTube)</label>
+                <input type="text" id="ytTitleInput" placeholder="Optional — fetched automatically" />
+              </div>
+              <div class="field">
+                <label for="ytCategoryInput">Activity Type</label>
+                <select id="ytCategoryInput">
+                  <option value="meditation">Meditation</option>
+                  <option value="stretching">Stretching</option>
+                  <option value="pilates">Floor Pilates</option>
+                  <option value="floor">Floor Exercises</option>
+                  <option value="barbell">Barbell Lifting</option>
+                  <option value="bike">Bowflex Bike</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ytDurationInput">Minutes</label>
+                <input type="number" id="ytDurationInput" min="1" max="180" value="15" />
+              </div>
+              <button type="submit" class="btn-primary" id="ytAddSubmitBtn">+ Add to Queue</button>
+            </form>
+
+            <div class="yt-discover-strip">
+              <span>Browse YouTube:</span>
+              <a class="yt-discover-link" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=5+to+10+minute+guided+calming+meditation">Guided Meditations &#8599;</a>
+              <a class="yt-discover-link" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=beginner+pilates+mat+for+men+male+instructor">Pilates for Men &#8599;</a>
+              <a class="yt-discover-link" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=15+minute+full+body+stretch+mobility+for+men">Stretching for Men &#8599;</a>
+              <a class="yt-discover-link" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=beginner+basic+barbell+lifting+full+body+workout">Basic Barbell Lifting &#8599;</a>
+              <a class="yt-discover-link" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=20+minute+stationary+bike+indoor+cycling+workout">Indoor Cycling &#8599;</a>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ==================== VIEW 3: MULTI-EXERCISE WALL POSTERS ==================== -->
+      <section class="view-panel hidden" id="view-posters">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Quick-Glance Visual Routines</div>
+            <h1 class="page-title">Studio Wall Posters</h1>
+            <p class="page-subtitle">
+              All nine exercises visible at a single glance — click any pose for form cues &amp; a live timer, run the guided flow, or print a clean frame-worthy sheet.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-secondary" id="togglePosterViewModeBtn">Art Print View</button>
+            <button type="button" class="btn-warm" id="runPosterFlowBtn">Run Guided Circuit</button>
+            <button type="button" class="btn-primary" id="printPosterBtn">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div class="poster-toolbar no-print">
+          <div class="pill-bar" id="posterSwitchBar">
+            <button type="button" class="filter-pill active" data-poster="pilates">1. Basic Floor Pilates</button>
+            <button type="button" class="filter-pill" data-poster="stretching">2. Stretching for Men</button>
+            <button type="button" class="filter-pill" data-poster="weights">3. Small Weights &amp; Basic Barbell</button>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-ghost btn-sm" id="resetPosterChecksBtn">Clear Checks</button>
+            <button type="button" class="btn-secondary btn-sm" id="logFullPosterBtn">Log Completed Poster</button>
+          </div>
+        </div>
+
+        <!-- Printable / Glanceable Poster Sheet -->
+        <div class="poster-frame" id="posterSheetFrame"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: PERSONAL TRAINER ==================== -->
+      <section class="view-panel hidden" id="view-trainer">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Routine Builder · Barbell Progression · Motivation</div>
+            <h1 class="page-title">Personal Trainer</h1>
+            <p class="page-subtitle">
+              Build a balanced weekly plan across stillness, mobility, floor work, basic barbell strength, and cycling — with calm progress tracking.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-secondary" id="editTrainerProfileBtn">Goals &amp; Focus Areas</button>
+            <button type="button" class="btn-primary" id="addRoutineBlockBtn">+ Add Routine Block</button>
+          </div>
+        </div>
+
+        <div class="pill-bar" id="trainerSubTabs" style="margin-bottom:20px;">
+          <button type="button" class="filter-pill active" data-trainer-tab="routine">Weekly Routine Builder</button>
+          <button type="button" class="filter-pill" data-trainer-tab="barbell">Basic Barbell Tracker</button>
+          <button type="button" class="filter-pill" data-trainer-tab="velocore">Bowflex Bike</button>
+          <button type="button" class="filter-pill" data-trainer-tab="progress">Progress &amp; Motivation</button>
+        </div>
+
+        <!-- Subtab A: Weekly Routine Builder -->
+        <div id="trainerTab-routine" class="stack-gap">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-kicker">Monday – Sunday Schedule</div>
+                <h2 class="card-title">Your Weekly Routine</h2>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" id="addRoutineBlockBtn2">+ Add Block to Day</button>
+            </div>
+            <div class="week-grid" id="weeklyScheduleGrid"></div>
+          </div>
+
+          <details class="calm-disclosure">
+            <summary class="calm-disclosure-sum">
+              <span>Load a Trainer-Designed Weekly Template</span>
+              <span class="calm-disclosure-hint">3 starter plans</span>
+            </summary>
+            <div class="calm-disclosure-body">
+              <div class="form-grid-3" id="routineTemplateGrid"></div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Subtab B: Basic Barbell Lifting Tracker -->
+        <div id="trainerTab-barbell" class="hidden stack-gap">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker">Foundational Lifts</div>
+                  <h2 class="card-title">Basic Barbell &amp; Dumbbell Progression</h2>
+                </div>
+                <button type="button" class="btn-primary btn-sm" id="logBarbellSetBtn">+ Log Lift Session</button>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>Lift</th>
+                      <th>Last Weight</th>
+                      <th>Sets &times; Reps</th>
+                      <th>Est. 1RM</th>
+                      <th>Coach Guidance</th>
+                    </tr>
+                  </thead>
+                  <tbody id="barbellTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="stack-gap">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Recent Barbell Logs</h2>
+                </div>
+                <div id="recentBarbellLogs"></div>
+              </div>
+
+              <details class="calm-disclosure">
+                <summary class="calm-disclosure-sum">
+                  <span>Basic Barbell Form Principles</span>
+                  <span class="calm-disclosure-hint">Coach tips</span>
+                </summary>
+                <div class="calm-disclosure-body">
+                  <div class="insight-card">
+                    <strong>Start Light, Own Every Rep</strong>
+                    <p>An empty 45 lb barbell (or 15–25 lb dumbbells) moved with smooth tempo and clean breathing builds joints and tendons safely.</p>
+                  </div>
+                  <div class="insight-card">
+                    <strong>Gentle Progressive Overload</strong>
+                    <p>When you complete 3 sets of 8–10 reps cleanly with two reps left in reserve, add 5 lb next week. Never rush through pain.</p>
+                  </div>
+                  <div class="insight-card" style="margin-bottom:0;">
+                    <strong>Pair Lifting With Mobility</strong>
+                    <p>Follow barbell days with 5–10 minutes from the Stretching for Men poster to keep hips, hamstrings, and shoulders supple.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab C: Bowflex Bike -->
+        <div id="trainerTab-velocore" class="hidden stack-gap">
+          <div class="kpi-grid" style="margin-bottom:0;">
+            <div class="kpi-card">
+              <div class="kpi-label">Bowflex Bike Rides</div>
+              <div class="kpi-value" id="vcKpiRides">0</div>
+              <div class="kpi-sub" id="vcKpiMiles">0.0 total miles</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Burn Rate</div>
+              <div class="kpi-value" id="vcKpiBurn">&mdash;</div>
+              <div class="kpi-sub" id="vcKpiBurnSub">cal / min across logged rides</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Lean Mode Usage</div>
+              <div class="kpi-value" id="vcKpiLean">0%</div>
+              <div class="kpi-sub" id="vcKpiLeanSub">Core &amp; oblique engagement</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Resistance &amp; RPM</div>
+              <div class="kpi-value" id="vcKpiResRpm">&mdash;</div>
+              <div class="kpi-sub">1–100 magnetic resistance scale</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="stack-gap">
+              <!-- Bowflex Bike Ride Presets -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-kicker">Bowflex Bike · Ride Blueprints</div>
+                    <h2 class="card-title">Suggested Bowflex Bike Rides</h2>
+                  </div>
+                  <button type="button" class="btn-primary btn-sm" id="logVelocoreRideBtn">+ Log Bowflex Bike Ride</button>
+                </div>
+                <div class="form-grid-2" id="velocorePresetsGrid"></div>
+              </div>
+
+              <!-- Bowflex Bike Ride History Table -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-kicker">Console Log</div>
+                    <h2 class="card-title">Bowflex Bike Ride History</h2>
+                  </div>
+                </div>
+                <div style="overflow-x:auto;">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Ride Session</th>
+                        <th>Frame</th>
+                        <th>Time / Dist</th>
+                        <th>Res / RPM</th>
+                        <th>Burn Rate</th>
+                      </tr>
+                    </thead>
+                    <tbody id="velocoreHistoryBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-gap">
+              <!-- Quick Bowflex Bike Post-Ride Capture -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-kicker">Right Off the Console</div>
+                    <h2 class="card-title">Quick Log Bowflex Bike Ride</h2>
+                  </div>
+                </div>
+                <form id="velocoreQuickForm" class="stack-gap">
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="vcProgram">Ride Type</label>
+                      <select id="vcProgram">
+                        <option value="Adaptive Workout">Adaptive Workout</option>
+                        <option value="Explore the World (Scenic)">Explore the World (Scenic)</option>
+                        <option value="Trainer-Led Class">Trainer-Led Class</option>
+                        <option value="Streaming Ride (TV / YouTube)">Streaming Ride (TV / YouTube)</option>
+                        <option value="Manual / Free Ride">Manual / Free Ride</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="vcFrameMode">Frame Mode</label>
+                      <select id="vcFrameMode">
+                        <option value="Lean Mode">Lean Mode (Core)</option>
+                        <option value="Stationary Mode">Stationary Mode</option>
+                        <option value="Mixed (Stationary + Lean)">Mixed (Lean + Lock)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="vcRouteTitle">Route, Class, or Show Name</label>
+                    <input type="text" id="vcRouteTitle" placeholder="e.g., Explore the World: Tuscany Hills, 20-Min Adaptive" required />
+                  </div>
+
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="vcMinutes">Minutes</label>
+                      <input type="number" id="vcMinutes" min="1" max="180" value="25" required />
+                    </div>
+                    <div class="field">
+                      <label for="vcMiles">Distance (mi)</label>
+                      <input type="number" id="vcMiles" step="0.1" min="0" placeholder="e.g., 7.2" />
+                    </div>
+                    <div class="field">
+                      <label for="vcResistance">Avg Res (1–100)</label>
+                      <input type="number" id="vcResistance" min="1" max="100" placeholder="e.g., 38" />
+                    </div>
+                  </div>
+
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="vcCadence">Avg RPM</label>
+                      <input type="number" id="vcCadence" min="20" max="160" placeholder="e.g., 78" />
+                    </div>
+                    <div class="field">
+                      <label for="vcBurnRate">Burn Rate</label>
+                      <input type="number" id="vcBurnRate" step="0.1" min="1" max="35" placeholder="cal/m (e.g. 9.4)" />
+                    </div>
+                    <div class="field">
+                      <label for="vcAvgHr">Avg HR (bpm)</label>
+                      <input type="number" id="vcAvgHr" min="50" max="220" placeholder="e.g., 132" />
+                    </div>
+                  </div>
+
+                  <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--ed-ink-secondary);cursor:pointer;">
+                    <input type="checkbox" id="vcDumbbellsUsed" style="width:auto;" />
+                    Used bike cradle dumbbells (upper-body track)
+                  </label>
+
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button type="submit" class="btn-primary btn-sm">Save Bowflex Bike Ride</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Collapsible Bowflex Bike + Fitbit Bridge Tips -->
+              <details class="calm-disclosure">
+                <summary class="calm-disclosure-sum">
+                  <span>Bowflex Bike &amp; Fitbit Tips</span>
+                  <span class="calm-disclosure-hint">Synergy guide</span>
+                </summary>
+                <div class="calm-disclosure-body">
+                  <div class="insight-card">
+                    <strong>Lean Mode = Hidden Core &amp; Pilates Partner</strong>
+                    <p>Unlocking Lean Mode recruits obliques, shoulders, and deep stabilizers through every turn. Follow a Lean ride with <em>Stretching for Men</em> poses #2 (Hip Flexor) and #8 (Wall Calf).</p>
+                  </div>
+                  <div class="insight-card" style="margin-bottom:0;">
+                    <strong>Pairing Your Bowflex Bike + Google Fitbit Band</strong>
+                    <p>Enable Bluetooth Heart Rate Broadcast on compatible Fitbit bands (like Charge 6) to show live HR right on the Bowflex Bike screen—and sync rides through Android Health Connect into Google Health &amp; StillForm.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab D: Progress & Motivation -->
+        <div id="trainerTab-progress" class="hidden stack-gap">
+          <div class="two-col">
+            <div class="stack-gap">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-kicker">Last 30 Days</div>
+                    <h2 class="card-title">Time by Activity Type</h2>
+                  </div>
+                  <span class="poster-meta-chip" id="progressTotal30Mins">0 min total</span>
+                </div>
+                <div id="modalityBalanceBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-kicker">Personal Trainer Coaching</div>
+                    <h2 class="card-title">Adaptive Insights</h2>
+                  </div>
+                </div>
+                <div id="coachInsightsList"></div>
+              </div>
+            </div>
+
+            <div class="stack-gap">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-kicker">28-Day Studio Rhythm</div>
+                    <h2 class="card-title">Consistency Calendar</h2>
+                  </div>
+                  <span style="font-size:0.75rem;color:var(--ed-ink-muted);">Darker sage = longer session</span>
+                </div>
+                <div class="heatmap-grid" id="consistencyHeatmap"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-kicker">Quiet Motivation</div>
+                    <h2 class="card-title">Studio Milestones</h2>
+                  </div>
+                </div>
+                <div class="badge-grid" id="milestonesGrid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: FITBIT & GOOGLE HEALTH ==================== -->
+      <section class="view-panel hidden" id="view-health">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Wearable Sync · Recovery Intelligence</div>
+            <h1 class="page-title">Google Fitbit &amp; Google Health</h1>
+            <p class="page-subtitle">
+              Bring steps, resting heart rate, sleep, active zone minutes, and band workouts from your Google Fitbit band &amp; Google Health app directly into StillForm.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-primary" id="healthScanInboxBtn">Scan Health Inbox</button>
+          </div>
+        </div>
+
+        <!-- Band KPI Summary Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Latest Steps</div>
+            <div class="kpi-value" id="hkpiSteps">&mdash;</div>
+            <div class="kpi-sub" id="hkpiStepsSub">Goal: 8,000 / day</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Resting Heart Rate</div>
+            <div class="kpi-value" id="hkpiRhr">&mdash;</div>
+            <div class="kpi-sub" id="hkpiRhrSub">14-day baseline builds automatically</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sleep Duration</div>
+            <div class="kpi-value" id="hkpiSleep">&mdash;</div>
+            <div class="kpi-sub" id="hkpiSleepSub">Target: 7.5 hrs / night</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active Zone &amp; Readiness</div>
+            <div class="kpi-value" id="hkpiReadiness">&mdash;</div>
+            <div class="kpi-sub" id="hkpiReadinessSub">Guides Personal Trainer pacing</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- Left Column: File Drop / Inbox Import + Daily Band Check-In + 7-Day Trend -->
+          <div class="stack-gap">
+            <!-- Recovery Banner from Band -->
+            <div class="card" id="healthRecoveryCard">
+              <div class="card-header" style="margin-bottom:10px;">
+                <div>
+                  <div class="card-kicker">Adaptive Recovery</div>
+                  <h2 class="card-title">Personal Trainer Band Signal</h2>
+                </div>
+                <span class="poster-meta-chip" id="healthRecoveryPill">Awaiting Band Data</span>
+              </div>
+              <div id="healthRecoveryBody"></div>
+            </div>
+
+            <!-- Import Files & Auto-Sync Folder -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker">Zero-Setup Sync (Works Offline)</div>
+                  <h2 class="card-title">Import Google Health / Fitbit Exports</h2>
+                </div>
+                <span class="poster-meta-chip">JSON · CSV · TCX · GPX</span>
+              </div>
+
+              <label class="health-dropzone" id="healthDropzone" for="healthFileInput">
+                <input type="file" id="healthFileInput" class="hidden" multiple accept=".json,.csv,.tcx,.gpx" />
+                <strong>Drop Google Health, Fitbit Takeout, or TCX/GPX files here</strong>
+                <span>or click to choose files — steps, sleep, resting HR, and bike/lifting workouts import &amp; deduplicate automatically.</span>
+              </label>
+
+              <div class="card-subtle" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div style="font-size:0.8rem;color:var(--ed-ink-secondary);max-width:420px;">
+                  <strong style="color:var(--ed-ink);display:block;margin-bottom:2px;">Auto-Sync Folder: <code>stillform/health-inbox/</code></strong>
+                  Sync Android Health Connect backups (Google Drive / Health Sync) into this folder, then click <strong>Scan Health Inbox</strong> anytime.
+                </div>
+                <button type="button" class="btn-primary btn-sm" id="healthScanInboxBtn2">Scan Inbox Now</button>
+              </div>
+              <div id="healthImportStatus" style="margin-top:10px;font-size:0.79rem;color:var(--ed-ink-muted);"></div>
+            </div>
+
+            <!-- 7-Day Band Metrics Table -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker">Recent Days</div>
+                  <h2 class="card-title">Fitbit &amp; Google Health Log</h2>
+                </div>
+                <button type="button" class="btn-ghost btn-xs hidden" id="clearSampleHealthBtn">Clear Preview Data</button>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Steps</th>
+                      <th>Resting HR</th>
+                      <th>Sleep</th>
+                      <th>Active Min</th>
+                      <th>Readiness</th>
+                    </tr>
+                  </thead>
+                  <tbody id="healthMetricsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 10-Second Daily Band Check-In + Direct Google Health API OAuth -->
+          <div class="stack-gap">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker">Day-1 Ready (When Your Band Arrives)</div>
+                  <h2 class="card-title">Daily Band Check-In</h2>
+                </div>
+              </div>
+              <form id="healthCheckinForm" class="stack-gap">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="hcDate">Date</label>
+                    <input type="date" id="hcDate" required />
+                  </div>
+                  <div class="field">
+                    <label for="hcSteps">Steps</label>
+                    <input type="number" id="hcSteps" min="0" max="100000" placeholder="e.g., 8400" />
+                  </div>
+                </div>
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="hcRhr">Resting HR (bpm)</label>
+                    <input type="number" id="hcRhr" min="35" max="140" placeholder="e.g., 60" />
+                  </div>
+                  <div class="field">
+                    <label for="hcSleep">Sleep (hours)</label>
+                    <input type="number" id="hcSleep" min="0" max="16" step="0.1" placeholder="e.g., 7.5" />
+                  </div>
+                  <div class="field">
+                    <label for="hcAzm">Active Zone Min</label>
+                    <input type="number" id="hcAzm" min="0" max="500" placeholder="e.g., 35" />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="hcHrv">HRV (ms, optional)</label>
+                    <input type="number" id="hcHrv" min="5" max="250" placeholder="e.g., 48" />
+                  </div>
+                  <div class="field">
+                    <label for="hcReadiness">Readiness Score (1–100)</label>
+                    <input type="number" id="hcReadiness" min="1" max="100" placeholder="e.g., 82" />
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn-primary btn-sm">Save Band Check-In</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Collapsible Google Health API Direct OAuth 2.0 PKCE Card -->
+            <details class="calm-disclosure">
+              <summary class="calm-disclosure-sum">
+                <span>Advanced: Direct Google Health API (OAuth 2.0)</span>
+                <span class="poster-meta-chip" id="googleApiStatusPill">Not Connected</span>
+              </summary>
+              <div class="calm-disclosure-body">
+                <p style="font-size:0.82rem;color:var(--ed-ink-secondary);margin-top:0;">
+                  When your band is active on your Google account, connect directly via OAuth 2.0 PKCE (tokens stay strictly on this computer):
+                </p>
+                <div class="field" style="margin-bottom:10px;">
+                  <label for="googleClientIdInput">Google Cloud OAuth Client ID (Optional)</label>
+                  <input type="text" id="googleClientIdInput" placeholder="1234567890-xxxxx.apps.googleusercontent.com" />
+                </div>
+                <div class="field" style="margin-bottom:12px;">
+                  <label>Authorized Redirect URI</label>
+                  <input type="text" id="googleRedirectDisplay" value="http://localhost:8795/" readonly style="opacity:0.82;" />
+                </div>
+                <div class="header-actions">
+                  <button type="button" class="btn-primary btn-sm" id="connectGoogleHealthBtn">Connect Google Health</button>
+                  <button type="button" class="btn-ghost btn-sm hidden" id="disconnectGoogleHealthBtn">Disconnect</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: ACTIVITY LOG ==================== -->
+      <section class="view-panel hidden" id="view-log">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">What You Did &amp; For How Long</div>
+            <h1 class="page-title">Activity Log</h1>
+            <p class="page-subtitle">
+              Track every session of meditation, stretching, floor pilates, floor exercises, barbell lifting, and riding the bike.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-secondary" id="exportCsvBtn">Export CSV</button>
+            <button type="button" class="btn-primary" id="openLogModalBtn">+ Log Session</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div class="pill-bar" id="logFilterPills">
+              <button type="button" class="filter-pill active" data-log-filter="all">All Types</button>
+              <button type="button" class="filter-pill" data-log-filter="meditation">Meditation</button>
+              <button type="button" class="filter-pill" data-log-filter="stretching">Stretching</button>
+              <button type="button" class="filter-pill" data-log-filter="pilates">Floor Pilates</button>
+              <button type="button" class="filter-pill" data-log-filter="floor">Floor Exercises</button>
+              <button type="button" class="filter-pill" data-log-filter="barbell">Barbell Lifting</button>
+              <button type="button" class="filter-pill" data-log-filter="bike">Bowflex Bike</button>
+            </div>
+            <div style="min-width:210px;">
+              <input type="text" id="logSearchInput" placeholder="Filter by title or note..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0;overflow-x:auto;">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Activity &amp; Details</th>
+                <th>Duration</th>
+                <th>How You Felt</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="activityLogTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: LOG ACTIVITY ==================== -->
+  <div class="modal-backdrop hidden" id="logModal" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="logModalTitle">Log Studio Session</h2>
+        <button type="button" class="btn-icon" data-close-modal="logModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="logForm" class="stack-gap">
+        <input type="hidden" id="logEditId" />
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="logType">Activity Type</label>
+            <select id="logType" required>
+              <option value="meditation">Meditation</option>
+              <option value="stretching">Stretching</option>
+              <option value="pilates">Floor Pilates</option>
+              <option value="floor">Floor Exercises</option>
+              <option value="barbell">Barbell Lifting</option>
+              <option value="bike">Bowflex Bike</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="logDuration">Duration (minutes)</label>
+            <input type="number" id="logDuration" min="1" max="300" value="15" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="logDate">Date</label>
+            <input type="date" id="logDate" required />
+          </div>
+          <div class="field">
+            <label for="logFeeling">How You Felt After</label>
+            <select id="logFeeling">
+              <option value="Calm & Centered">Calm &amp; Centered</option>
+              <option value="Loose & Mobile">Loose &amp; Mobile</option>
+              <option value="Strong & Steady">Strong &amp; Steady</option>
+              <option value="Energized">Energized</option>
+              <option value="Tired but Glad I Showed Up">Tired but Glad I Showed Up</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="logTitle">Session Name / Specific Routine</label>
+          <input type="text" id="logTitle" placeholder="e.g., Morning Pilates Mat, Hip & Hamstring Stretch, 6-mile Bike Ride" required />
+        </div>
+
+        <!-- Contextual Extra Fields (Bowflex Bike or Barbell) -->
+        <div id="logBikeExtras" class="stack-gap hidden" style="gap:10px;padding:12px 14px;background:var(--ed-surface-subtle);border:1px solid var(--ed-line);">
+          <div style="font-size:0.71rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--ed-warm);">Bowflex Bike Details</div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="logBikeProgram">Ride Program / Mode</label>
+              <select id="logBikeProgram">
+                <option value="Adaptive Workout">Adaptive Workout</option>
+                <option value="Explore the World (Scenic)">Explore the World (Scenic)</option>
+                <option value="Trainer-Led Class">Trainer-Led Class</option>
+                <option value="Streaming Ride (TV / YouTube)">Streaming Ride (TV / YouTube)</option>
+                <option value="Manual / Free Ride">Manual / Free Ride</option>
+                <option value="Outdoor Ride">Outdoor Ride</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="logBikeFrame">Frame Mode</label>
+              <select id="logBikeFrame">
+                <option value="Lean Mode">Lean Mode (Core)</option>
+                <option value="Stationary Mode">Stationary Mode</option>
+                <option value="Mixed (Stationary + Lean)">Mixed (Lean + Lock)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="logBikeDistance">Distance (miles)</label>
+              <input type="number" id="logBikeDistance" step="0.1" min="0" placeholder="e.g., 6.8" />
+            </div>
+            <div class="field">
+              <label for="logBikeResistance">Avg Res (1–100)</label>
+              <input type="number" id="logBikeResistance" min="1" max="100" placeholder="e.g., 36" />
+            </div>
+            <div class="field">
+              <label for="logBikeCadence">Avg RPM</label>
+              <input type="number" id="logBikeCadence" min="20" max="160" placeholder="e.g., 78" />
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="logBikeBurnRate">Burn Rate (cal/m)</label>
+              <input type="number" id="logBikeBurnRate" step="0.1" min="1" max="35" placeholder="e.g., 9.2" />
+            </div>
+            <div class="field">
+              <label for="logBikeHr">Avg HR (bpm)</label>
+              <input type="number" id="logBikeHr" min="50" max="220" placeholder="e.g., 130" />
+            </div>
+            <div class="field">
+              <label for="logBikePace">Notes / Zone</label>
+              <input type="text" id="logBikePace" placeholder="e.g., Zone 2, Hills" />
+            </div>
+          </div>
+        </div>
+
+        <div id="logBarbellExtras" class="form-grid-3 hidden">
+          <div class="field">
+            <label for="logLiftName">Primary Lift</label>
+            <select id="logLiftName">
+              <option value="Barbell Back Squat">Barbell Back Squat</option>
+              <option value="Romanian Deadlift">Romanian Deadlift</option>
+              <option value="Barbell Bench / Floor Press">Barbell Bench / Floor Press</option>
+              <option value="Overhead Press">Overhead Press</option>
+              <option value="Bent-Over Barbell Row">Bent-Over Barbell Row</option>
+              <option value="Dumbbell Goblet Squat">Dumbbell Goblet Squat</option>
+              <option value="Full-Body Basic Circuit">Full-Body Basic Circuit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="logLiftWeight">Weight (lb)</label>
+            <input type="number" id="logLiftWeight" min="5" max="600" step="2.5" placeholder="e.g., 65" />
+          </div>
+          <div class="field">
+            <label for="logLiftSetsReps">Sets &times; Reps</label>
+            <input type="text" id="logLiftSetsReps" placeholder="e.g., 3x8" value="3x8" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="logNotes">Notes (optional)</label>
+          <textarea id="logNotes" rows="2" placeholder="Tight hamstrings loosened up nicely, shoulders felt smooth..."></textarea>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" data-close-modal="logModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save to Log</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EXERCISE DETAIL & HOLD TIMER ==================== -->
+  <div class="modal-backdrop hidden" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="exModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="card-kicker" id="exModalPosterName">Wall Poster</div>
+          <h2 class="modal-title" id="exModalTitle">Exercise</h2>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="exerciseModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="exModalBody" class="stack-gap"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GUIDED BREATHE & STUDIO TIMER ==================== -->
+  <div class="modal-backdrop hidden" id="timerModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="card-kicker">Calm Practice Timer</div>
+          <h2 class="modal-title">Guided Breathing &amp; Session Clock</h2>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="timerModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="pill-bar" id="timerPresetBar" style="justify-content:center;">
+        <button type="button" class="filter-pill active" data-breathe-mins="5">5 min Calm</button>
+        <button type="button" class="filter-pill" data-breathe-mins="10">10 min Morning</button>
+        <button type="button" class="filter-pill" data-breathe-mins="15">15 min Stretch</button>
+        <button type="button" class="filter-pill" data-breathe-mins="20">20 min Mat</button>
+      </div>
+      <div class="breathe-stage">
+        <div class="breathe-orb" id="breatheOrb">Ready</div>
+        <div class="timer-big" id="breatheClock">05:00</div>
+        <div style="font-size:0.82rem;color:var(--ed-ink-secondary);text-align:center;" id="breatheGuideText">
+          Box &amp; Calm cadence: Inhale 4s · Hold 2s · Exhale 6s
+        </div>
+        <div class="header-actions" style="margin-top:6px;">
+          <button type="button" class="btn-primary" id="breatheStartPauseBtn">Begin</button>
+          <button type="button" class="btn-secondary" id="breatheResetBtn">Reset</button>
+          <button type="button" class="btn-warm" id="breatheLogBtn">Log Session</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD ROUTINE BLOCK ==================== -->
+  <div class="modal-backdrop hidden" id="routineBlockModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">Add Routine Block</h2>
+        <button type="button" class="btn-icon" data-close-modal="routineBlockModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="routineBlockForm" class="stack-gap">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="rbDay">Day of Week</label>
+            <select id="rbDay">
+              <option value="Mon">Monday</option>
+              <option value="Tue">Tuesday</option>
+              <option value="Wed">Wednesday</option>
+              <option value="Thu">Thursday</option>
+              <option value="Fri">Friday</option>
+              <option value="Sat">Saturday</option>
+              <option value="Sun">Sunday</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rbType">Activity Type</label>
+            <select id="rbType">
+              <option value="meditation">Meditation</option>
+              <option value="stretching">Stretching</option>
+              <option value="pilates">Floor Pilates</option>
+              <option value="floor">Floor Exercises</option>
+              <option value="barbell">Barbell Lifting</option>
+              <option value="bike">Bowflex Bike</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="rbTitle">Block Title</label>
+            <input type="text" id="rbTitle" placeholder="e.g., Basic Barbell A, Men's Hip Stretch" required />
+          </div>
+          <div class="field">
+            <label for="rbDuration">Target Minutes</label>
+            <input type="number" id="rbDuration" min="2" max="120" value="15" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="rbLink">Link to Poster, YouTube Queue, or Bowflex Bike (optional)</label>
+          <select id="rbLink">
+            <option value="">None (Standalone block)</option>
+            <option value="poster:pilates">Poster: Basic Floor Pilates</option>
+            <option value="poster:stretching">Poster: Stretching for Men</option>
+            <option value="poster:weights">Poster: Small Weights &amp; Basic Barbell</option>
+            <option value="studio:queue">Open YouTube Queue</option>
+            <option value="trainer:velocore">Open Bowflex Bike</option>
+          </select>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" data-close-modal="routineBlockModal">Cancel</button>
+          <button type="submit" class="btn-primary">Add to Weekly Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TRAINER PROFILE & GOALS ==================== -->
+  <div class="modal-backdrop hidden" id="profileModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">Personal Trainer Profile &amp; Goals</h2>
+        <button type="button" class="btn-icon" data-close-modal="profileModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="profileForm" class="stack-gap">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="profName">Your First Name</label>
+            <input type="text" id="profName" placeholder="e.g., Doug" />
+          </div>
+          <div class="field">
+            <label for="profWeeklyGoal">Weekly Movement Goal (minutes)</label>
+            <input type="number" id="profWeeklyGoal" min="30" max="1200" value="180" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="profLevel">Current Level</label>
+            <select id="profLevel">
+              <option value="Gentle Return">Gentle Return / Foundation</option>
+              <option value="Steady Intermediate">Steady Intermediate</option>
+              <option value="Active Athletic">Active &amp; Building</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="profFocus">Primary Focus</label>
+            <select id="profFocus">
+              <option value="Calm, Mobility & Joint Strength">Calm, Mobility &amp; Joint Strength</option>
+              <option value="Core Stability & Posture">Core Stability &amp; Posture</option>
+              <option value="Basic Barbell Strength + Flexibility">Basic Barbell Strength + Flexibility</option>
+              <option value="Bike Endurance & Recovery">Bike Endurance &amp; Recovery</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="profTightAreas">Tight Areas or Notes for Coach</label>
+          <input type="text" id="profTightAreas" placeholder="e.g., Tight hamstrings, lower back, stiff shoulders" />
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" data-close-modal="profileModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Preferences</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BACKUP & RESTORE ==================== -->
+  <div class="modal-backdrop hidden" id="backupModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">Backup &amp; Restore Studio Data</h2>
+        <button type="button" class="btn-icon" data-close-modal="backupModal" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--ed-ink-secondary);margin-top:0;">
+        All your YouTube playlists, viewing order, activity logs, barbell weights, and weekly routines are saved privately in your browser. Export a JSON snapshot anytime.
+      </p>
+      <div class="header-actions" style="margin-top:16px;">
+        <button type="button" class="btn-primary" id="downloadBackupBtn">Download JSON Backup</button>
+        <label class="btn-secondary" style="cursor:pointer;">
+          Restore JSON File
+          <input type="file" id="restoreBackupInput" accept=".json" class="hidden" />
+        </label>
+        <button type="button" class="btn-danger-ghost" id="resetCleanSlateBtn">Reset Clean Slate</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script src="palette-bar.js?v=1"></script>
+  <script src="posters-data.js?v=1"></script>
+  <script src="health-sync.js?v=4"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

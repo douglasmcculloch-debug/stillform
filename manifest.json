@@ -1,0 +1,16 @@
+{
+  "name": "StillForm — Meditation, Mobility, Pilates & Strength",
+  "short_name": "StillForm",
+  "description": "Calm sunlit personal studio for meditation, stretching, floor pilates, basic barbell lifting, cycling, YouTube queues, and quick-glance wall posters.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f0e8",
+  "theme_color": "#3d4a3d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
