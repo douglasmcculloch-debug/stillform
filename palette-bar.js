@@ -34,7 +34,7 @@
   function applyPalette(id) {
     const p = validIds.has(id) ? id : 'studio';
     document.documentElement.dataset.palette = p;
-    if (document.body) document.body.dataset.palette = p;
+    if (document.body) document.body.removeAttribute('data-palette');
     try { localStorage.setItem(PALETTE_KEY, p); } catch (e) {}
     document.querySelectorAll('.ed-palette-swatch').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.palette === p);

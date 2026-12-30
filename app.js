@@ -73,13 +73,90 @@
     { src: 'assets/studio-extension.jpg', alt: 'Sunlit studio prone extension stretch overlooking warm valley' }
   ];
 
-  const COACH_QUOTES = [
-    'Five minutes of quiet breath, a few unhurried stretches, and steady strength build more than rushing ever will.',
-    'Consistency is gentle: show up, move cleanly, leave the mat feeling better than when you stepped on.',
-    'Pair every lifting day with slow hip and hamstring decompression—mobility keeps strength effortless.',
-    'Even a 10-minute ride or 5-minute guided meditation protects your rhythm and calms the nervous system.',
-    'Form over hurry. Breathe through your nose, soften your jaw, and own every repetition.'
+  const DAILY_QUOTES = [
+    { theme: 'Gratitude', text: "If the only prayer you said in your whole life was, 'thank you,' that would suffice.", author: 'Meister Eckhart' },
+    { theme: 'Grace', text: 'I do not at all understand the mystery of grace—only that it meets us where we are but does not leave us where it found us.', author: 'Anne Lamott' },
+    { theme: 'Motivation', text: 'Start where you are. Use what you have. Do what you can.', author: 'Arthur Ashe' },
+    { theme: 'Inspiration', text: 'Dwell on the beauty of life. Watch the stars, and see yourself running with them.', author: 'Marcus Aurelius' },
+
+    { theme: 'Gratitude', text: 'Gratitude is not only the greatest of virtues, but the parent of all others.', author: 'Marcus Tullius Cicero' },
+    { theme: 'Grace', text: 'Let your life lightly dance on the edges of Time like dew on the tip of a leaf.', author: 'Rabindranath Tagore' },
+    { theme: 'Motivation', text: 'A journey of a thousand miles begins with a single step.', author: 'Lao Tzu' },
+    { theme: 'Inspiration', text: 'Keep your face always toward the sunshine—and shadows will fall behind you.', author: 'Walt Whitman' },
+
+    { theme: 'Gratitude', text: 'Reflect upon your present blessings, of which every man has plenty; not on your past misfortunes, of which all men have some.', author: 'Charles Dickens' },
+    { theme: 'Grace', text: "Grace isn't a little prayer you chant before receiving a meal. It's a way to live.", author: 'Jacqueline Winspear' },
+    { theme: 'Motivation', text: 'We are what we repeatedly do. Excellence, then, is not an act, but a habit.', author: 'Will Durant' },
+    { theme: 'Inspiration', text: 'Write it on your heart that every day is the best day in the year.', author: 'Ralph Waldo Emerson' },
+
+    { theme: 'Gratitude', text: 'Piglet noticed that even though he had a Very Small Heart, it could hold a rather large amount of Gratitude.', author: 'A. A. Milne' },
+    { theme: 'Grace', text: 'Grace is the beauty of form under the influence of freedom.', author: 'Friedrich Schiller' },
+    { theme: 'Motivation', text: 'Well begun is half done.', author: 'Aristotle' },
+    { theme: 'Inspiration', text: 'Look deep into nature, and then you will understand everything better.', author: 'Albert Einstein' },
+
+    { theme: 'Gratitude', text: 'It is not joy that makes us grateful; it is gratitude that makes us joyful.', author: 'David Steindl-Rast' },
+    { theme: 'Grace', text: 'Be gentle with yourself. You are a child of the universe, no less than the trees and the stars.', author: 'Max Ehrmann' },
+    { theme: 'Motivation', text: "Believe you can and you're halfway there.", author: 'Theodore Roosevelt' },
+    { theme: 'Inspiration', text: 'Tell me, what is it you plan to do with your one wild and precious life?', author: 'Mary Oliver' },
+
+    { theme: 'Gratitude', text: 'As we express our gratitude, we must never forget that the highest appreciation is not to utter words, but to live by them.', author: 'John F. Kennedy' },
+    { theme: 'Grace', text: 'In the midst of winter, I found there was, within me, an invincible summer.', author: 'Albert Camus' },
+    { theme: 'Motivation', text: 'Small deeds done are better than great deeds planned.', author: 'Peter Marshall' },
+    { theme: 'Inspiration', text: "Try to be a rainbow in someone else's cloud.", author: 'Maya Angelou' },
+
+    { theme: 'Gratitude', text: 'Wear gratitude like a cloak and it will feed every corner of your life.', author: 'Rumi' },
+    { theme: 'Grace', text: 'Nothing is softer or more flexible than water, yet nothing can resist it.', author: 'Lao Tzu' },
+    { theme: 'Motivation', text: 'The secret of getting ahead is getting started.', author: 'Mark Twain' },
+    { theme: 'Inspiration', text: 'The best and most beautiful things in the world cannot be seen or even touched—they must be felt with the heart.', author: 'Helen Keller' },
+
+    { theme: 'Gratitude', text: 'Gratitude unlocks the fullness of life. It turns what we have into enough, and more.', author: 'Melody Beattie' },
+    { theme: 'Grace', text: 'Have patience with everything that remains unsolved in your heart.', author: 'Rainer Maria Rilke' },
+    { theme: 'Motivation', text: 'It does not matter how slowly you go as long as you do not stop.', author: 'Confucius' },
+    { theme: 'Inspiration', text: 'Happiness is not something ready made. It comes from your own actions.', author: 'Dalai Lama' },
+
+    { theme: 'Gratitude', text: 'Feeling gratitude and not expressing it is like wrapping a present and not giving it.', author: 'William Arthur Ward' },
+    { theme: 'Grace', text: 'Breathe in deeply to bring your mind home to your body.', author: 'Thich Nhat Hanh' },
+    { theme: 'Motivation', text: "You don't have to see the whole staircase, just take the first step.", author: 'Martin Luther King Jr.' },
+    { theme: 'Inspiration', text: 'Go confidently in the direction of your dreams. Live the life you have imagined.', author: 'Henry David Thoreau' },
+
+    { theme: 'Gratitude', text: 'When I started counting my blessings, my whole life turned around.', author: 'Willie Nelson' },
+    { theme: 'Grace', text: 'Finish each day and be done with it. Tomorrow is a new day; begin it well and serenely.', author: 'Ralph Waldo Emerson' },
+    { theme: 'Motivation', text: 'What you do today can improve all your tomorrows.', author: 'Ralph Marston' },
+    { theme: 'Inspiration', text: 'With the new day comes new strength and new thoughts.', author: 'Eleanor Roosevelt' },
+
+    { theme: 'Gratitude', text: 'Acknowledging the good that you already have in your life is the foundation for all abundance.', author: 'Eckhart Tolle' },
+    { theme: 'Grace', text: 'Talk to yourself like you would to someone you love.', author: 'Brené Brown' },
+    { theme: 'Motivation', text: 'Little by little, a little becomes a lot.', author: 'Tanzanian Proverb' },
+    { theme: 'Inspiration', text: 'In every walk with nature one receives far more than he seeks.', author: 'John Muir' },
+
+    { theme: 'Gratitude', text: 'Enjoy the little things, for one day you may look back and realize they were the big things.', author: 'Robert Brault' },
+    { theme: 'Grace', text: "Courage doesn't always roar. Sometimes courage is the quiet voice at the end of the day saying, 'I will try again tomorrow.'", author: 'Mary Anne Radmacher' },
+    { theme: 'Motivation', text: 'Energy and persistence conquer all things.', author: 'Benjamin Franklin' },
+    { theme: 'Inspiration', text: 'Light tomorrow with today.', author: 'Elizabeth Barrett Browning' },
+
+    { theme: 'Gratitude', text: 'He is a wise man who does not grieve for the things which he has not, but rejoices for those which he has.', author: 'Epictetus' },
+    { theme: 'Grace', text: "There is a crack in everything; that's how the light gets in.", author: 'Leonard Cohen' },
+    { theme: 'Motivation', text: 'Act as if what you do makes a difference. It does.', author: 'William James' },
+    { theme: 'Inspiration', text: 'When we are no longer able to change a situation, we are challenged to change ourselves.', author: 'Viktor E. Frankl' },
+
+    { theme: 'Gratitude', text: 'No duty is more urgent than that of returning thanks.', author: 'James Allen' },
+    { theme: 'Grace', text: 'Let yourself be silently drawn by the strange pull of what you really love. It will not lead you astray.', author: 'Rumi' },
+    { theme: 'Motivation', text: 'How we spend our days is, of course, how we spend our lives.', author: 'Annie Dillard' },
+    { theme: 'Inspiration', text: 'Begin at once to live, and count each separate day as a separate life.', author: 'Seneca' },
+
+    { theme: 'Gratitude', text: 'Cultivate the habit of being grateful for every good thing that comes to you, and to give thanks continuously.', author: 'Ralph Waldo Emerson' },
+    { theme: 'Grace', text: "Forgive yourself for not knowing what you didn't know before you learned it.", author: 'Maya Angelou' },
+    { theme: 'Motivation', text: 'Success is the sum of small efforts, repeated day in and day out.', author: 'Robert Collier' },
+    { theme: 'Inspiration', text: 'The sun is new each day.', author: 'Heraclitus' }
   ];
+
+  function getDailyQuote(date = new Date()) {
+    const dayNumber = Math.floor(
+      Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000
+    );
+    const idx = ((dayNumber % DAILY_QUOTES.length) + DAILY_QUOTES.length) % DAILY_QUOTES.length;
+    return DAILY_QUOTES[idx];
+  }
 
   const ROUTINE_TEMPLATES = [
     {
@@ -568,8 +645,13 @@
     });
     document.getElementById('todayGreeting').textContent = `${timeGreet}${namePart}.`;
 
-    const quoteIdx = now.getDate() % COACH_QUOTES.length;
-    document.getElementById('todayCoachNote').textContent = COACH_QUOTES[quoteIdx];
+    const dailyQuote = getDailyQuote(now);
+    const quoteTextEl = document.getElementById('todayQuoteText');
+    const quoteThemeEl = document.getElementById('todayQuoteTheme');
+    const quoteAuthorEl = document.getElementById('todayQuoteAuthor');
+    if (quoteTextEl) quoteTextEl.textContent = `“${dailyQuote.text}”`;
+    if (quoteThemeEl) quoteThemeEl.textContent = dailyQuote.theme;
+    if (quoteAuthorEl) quoteAuthorEl.textContent = `— ${dailyQuote.author}`;
 
     const photo = STUDIO_PHOTOS[state.heroPhotoIndex % STUDIO_PHOTOS.length];
     const heroImg = document.getElementById('heroStudioImg');
@@ -2439,6 +2521,11 @@
     wireHealthEvents();
     updateBreatheDisplay();
     renderAll();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && currentView === 'today') {
+        renderToday();
+      }
+    });
     if (window.StillFormHealth) {
       window.StillFormHealth.handleOAuthCallbackIfPresent().then((res) => {
         if (res && res.message) {

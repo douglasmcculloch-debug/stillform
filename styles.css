@@ -623,11 +623,43 @@ html, body {
   color: var(--ed-wash-ink);
 }
 
-.studio-hero-msg {
-  font-size: 0.92rem;
-  color: var(--ed-ink-secondary);
-  margin: 0;
+.studio-hero-quote {
+  margin: 10px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--ed-warm);
   max-width: 520px;
+}
+
+.studio-hero-quote-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ed-wash-ink);
+  margin: 0;
+}
+
+.studio-hero-quote-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--ed-ink-secondary);
+}
+
+.studio-hero-quote-theme {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ed-warm);
+}
+
+.studio-hero-quote-author {
+  font-style: normal;
+  color: var(--ed-ink-secondary);
 }
 
 .studio-hero-photo {
@@ -676,6 +708,12 @@ html, body {
   border-radius: var(--radius-pill);
   cursor: pointer;
   backdrop-filter: blur(4px);
+}
+
+[data-theme="dark"] .studio-photo-switch {
+  background: rgba(31, 36, 31, 0.86);
+  color: #efe9df;
+  border-color: rgba(239, 233, 223, 0.2);
 }
 
 /* ==================== KPI ROW ==================== */

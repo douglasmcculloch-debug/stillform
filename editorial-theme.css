@@ -156,7 +156,8 @@
 
 /* ==================== CALM EVENING (DARK) MODE ==================== */
 
-[data-theme="dark"] {
+[data-theme="dark"],
+[data-theme="dark"][data-palette] {
   --ed-page-bg: #171a17;
   --ed-surface: #1f241f;
   --ed-surface-subtle: #282e28;
