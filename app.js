@@ -374,7 +374,7 @@
       ],
       weeklyRoutine: JSON.parse(JSON.stringify(ROUTINE_TEMPLATES[0].schedule)),
       completedRoutineToday: {}, // { 'YYYY-MM-DD': { blockId: true } }
-      posterChecks: { pilates: {}, stretching: {}, weights: {} },
+      posterChecks: { pilates: {}, stretching: {}, weights: {}, medball: {}, backstretch: {} },
       logs: [],
       barbellLifts: [
         { name: 'Barbell Back Squat', weight: 0, setsReps: '—', sessionsAtWeight: 0 },
@@ -729,7 +729,7 @@
           <div class="poster-cell-body">
             <div class="poster-cell-name">${escapeHtml(p.title)}</div>
             <div class="poster-cell-focus" style="padding-top:2px;">
-              <span>9 moves at a glance</span>
+              <span>${p.exercises.length} moves at a glance</span>
               <span>~${p.totalDuration}m</span>
             </div>
           </div>
@@ -1052,6 +1052,7 @@
 
     const checks = state.posterChecks[poster.id] || {};
     const doneCount = Object.values(checks).filter(Boolean).length;
+    const totalEx = poster.exercises.length;
     const frame = document.getElementById('posterSheetFrame');
 
     const headerHtml = `
@@ -1062,9 +1063,9 @@
           <p class="poster-sheet-sub">${escapeHtml(poster.subtitle)}</p>
         </div>
         <div class="poster-sheet-badges">
-          <span class="poster-meta-chip">9 Exercises · Quick Glance</span>
+          <span class="poster-meta-chip">${totalEx} Exercises · Quick Glance</span>
           <span class="poster-meta-chip">~${poster.totalDuration} min</span>
-          <span class="poster-meta-chip">${doneCount} / 9 checked</span>
+          <span class="poster-meta-chip">${doneCount} / ${totalEx} checked</span>
         </div>
       </div>
     `;
@@ -1136,12 +1137,13 @@
     if (!poster) return;
     const ex = poster.exercises.find((item) => item.num === Number(exNum));
     if (!ex) return;
+    const totalEx = poster.exercises.length;
 
     clearInterval(exTimerHandle);
     exTimerRemaining = ex.seconds || 60;
 
     const isDone = Boolean((state.posterChecks[posterId] || {})[ex.num]);
-    document.getElementById('exModalPosterName').textContent = `${poster.title} · Exercise ${ex.num} of 9`;
+    document.getElementById('exModalPosterName').textContent = `${poster.title} · Exercise ${ex.num} of ${totalEx}`;
     document.getElementById('exModalTitle').textContent = ex.name;
 
     const body = document.getElementById('exModalBody');
@@ -1171,7 +1173,7 @@
       </div>
       <div class="modal-foot" style="margin-top:4px;">
         <button type="button" class="btn-secondary" id="exToggleCheckBtn">${isDone ? 'Unmark Exercise' : 'Mark Exercise Done'}</button>
-        ${ex.num < 9 ? `<button type="button" class="btn-primary" id="exNextBtn">Next Pose (${ex.num + 1}/9) &rarr;</button>` : `<button type="button" class="btn-primary" id="exFinishPosterBtn">Finish &amp; Log Poster</button>`}
+        ${ex.num < totalEx ? `<button type="button" class="btn-primary" id="exNextBtn">Next Pose (${ex.num + 1}/${totalEx}) &rarr;</button>` : `<button type="button" class="btn-primary" id="exFinishPosterBtn">Finish &amp; Log Poster</button>`}
       </div>
     `;
 
@@ -1250,9 +1252,9 @@
     addLogEntry({
       date: todayIso(),
       type: poster.modality,
-      title: `${poster.title} (Wall Poster — 9 Exercises)`,
+      title: `${poster.title} (Wall Poster — ${poster.exercises.length} Exercises)`,
       duration: poster.totalDuration,
-      feeling: poster.modality === 'barbell' ? 'Strong & Steady' : 'Loose & Mobile',
+      feeling: poster.modality === 'barbell' || poster.modality === 'floor' ? 'Strong & Steady' : 'Loose & Mobile',
       notes: 'Completed full multi-exercise studio wall poster.'
     });
     showToast(`Logged ${poster.totalDuration} min · ${poster.title}`);
@@ -2327,7 +2329,7 @@
       if (!window.confirm('Clear all activity logs, barbell records, and health metrics for a clean slate? Your YouTube videos and Wall Posters stay intact.')) return;
       state.logs = [];
       state.completedRoutineToday = {};
-      state.posterChecks = { pilates: {}, stretching: {}, weights: {} };
+      state.posterChecks = { pilates: {}, stretching: {}, weights: {}, medball: {}, backstretch: {} };
       state.barbellLifts = createDefaultState().barbellLifts;
       saveState();
       if (window.StillFormHealth) {

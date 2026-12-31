@@ -1,9 +1,11 @@
 /* ==========================================================
    StillForm — Multi-Exercise Quick-Glance Wall Posters Data
-   3 Studio Wall Charts (9 exercises each = 27 illustrated poses)
-   1. Basic Floor Pilates
-   2. Stretching for Men
-   3. Small Weights & Basic Barbell
+   5 Studio Wall Charts (39 illustrated poses)
+   1. Basic Floor Pilates (9)
+   2. Stretching for Men (9)
+   3. Small Weights & Basic Barbell (9)
+   4. Medicine Ball (6)
+   5. Back Stretch & Relax (6)
    ========================================================== */
 
 window.STILLFORM_POSTERS = {
@@ -450,6 +452,214 @@ window.STILLFORM_POSTERS = {
           'Stop at shoulder height—no need to raise higher.'
         ],
         img: 'assets/posters/weights-9.jpg'
+      }
+    ]
+  },
+
+  medball: {
+    id: 'medball',
+    kicker: 'Studio Wall Chart 04 · Dynamic Core & Strength',
+    title: 'Medicine Ball',
+    subtitle: 'Six athletic full-body movements pairing rotational control, pressing strength, and deep core stability.',
+    modality: 'floor',
+    totalDuration: 15,
+    cadence: '1–3 sets × 8–12 controlled reps · Rest 30–60s between sets',
+    artImage: 'assets/poster-medball-art.jpg',
+    footerNote: 'Warm up 3–5 minutes before starting. Move through a full controlled range of motion and balance reps evenly on both sides.',
+    exercises: [
+      {
+        num: 1,
+        name: 'Bent-Over Row',
+        dose: '1–3 × 8–12 / side',
+        seconds: 75,
+        focus: 'Upper Back · Obliques · Core',
+        cue: 'Hinge cleanly at the hips with flat back; pull the ball up toward one side while gently rotating your upper torso.',
+        breath: 'Exhale rowing and rotating smoothly to the side; inhale lowering with control.',
+        formTips: [
+          'Stand feet shoulder-width apart with soft knees and back hinged flat.',
+          'Keep your lower body and head steady while your trunk and elbow rotate together.',
+          'Perform an equal number of controlled repetitions to both left and right sides.'
+        ],
+        img: 'assets/posters/medball-1.jpg'
+      },
+      {
+        num: 2,
+        name: 'Squat Press',
+        dose: '1–3 × 8–12 reps',
+        seconds: 75,
+        focus: 'Legs · Shoulders · Full Body',
+        cue: 'Squat down holding the ball at chest height, then drive through your legs and press the ball straight overhead.',
+        breath: 'Inhale lowering into the squat; exhale driving tall and pressing overhead.',
+        formTips: [
+          'Stand feet shoulder-width apart with toes turned slightly outward and chest tall.',
+          'Brace your abdominal muscles as you extend arms straight overhead—avoid arching the lower back.',
+          'Lower the ball smoothly back to chest height before beginning the next squat.'
+        ],
+        img: 'assets/posters/medball-2.jpg'
+      },
+      {
+        num: 3,
+        name: 'Lunge Twist',
+        dose: '1–3 × 8–12 / side',
+        seconds: 80,
+        focus: 'Legs · Balance · Rotational Core',
+        cue: 'Step forward into a balanced lunge while rotating your torso and the ball toward your front leg.',
+        breath: 'Inhale stepping forward; exhale rotating smoothly toward the lead knee.',
+        formTips: [
+          'Keep arms bent comfortably and hold the ball near waist-to-chest height.',
+          'Keep your front knee aligned over mid-foot and lower smoothly under control.',
+          'Rotate back to center as you press through the front foot to stand tall; alternate sides.'
+        ],
+        img: 'assets/posters/medball-3.jpg'
+      },
+      {
+        num: 4,
+        name: 'Medicine Ball Push-Up',
+        dose: '1–3 × 8–12 reps',
+        seconds: 70,
+        focus: 'Chest · Triceps · Core Stability',
+        cue: 'Place both hands firmly on the medicine ball beneath your shoulders; lower chest smoothly toward the ball and press up.',
+        breath: 'Inhale lowering chest with control; exhale pressing smoothly back to straight arms.',
+        formTips: [
+          'Keep your body in a clean straight line from head to heels with core braced.',
+          'Drop knees gently to the mat anytime to keep clean shoulder alignment and full control.',
+          'Keep head aligned with shoulders rather than letting your chin drop forward.'
+        ],
+        img: 'assets/posters/medball-4.jpg'
+      },
+      {
+        num: 5,
+        name: 'Sit-Up Twist',
+        dose: '1–3 × 8–12 / side',
+        seconds: 75,
+        focus: 'Obliques · Deep Abs',
+        cue: 'Lean back in a steady partial sit-up with heels grounded; rotate your trunk to touch the ball gently beside each hip.',
+        breath: 'Exhale rotating to touch the floor beside your hip; inhale passing through center.',
+        formTips: [
+          'Sit with knees bent, heels anchored on the mat, and spine tall—avoid rounding your shoulders.',
+          'Maintain gentle abdominal tension throughout the entire range of motion.',
+          'Move unhurriedly so your obliques—not momentum—control every twist.'
+        ],
+        img: 'assets/posters/medball-5.jpg'
+      },
+      {
+        num: 6,
+        name: 'Straight Arm Sit-Up',
+        dose: '1–3 × 8–12 reps',
+        seconds: 70,
+        focus: 'Upper Abs · Shoulder Control',
+        cue: 'Lie on your back with knees bent and ball held overhead; curl upper body smoothly upward keeping arms straight.',
+        breath: 'Exhale lifting chest and ball smoothly skyward; inhale lowering back vertebra by vertebra.',
+        formTips: [
+          'Keep feet planted flat on the mat and lower body calm and stationary.',
+          'Keep head softly aligned between your arms rather than straining your neck.',
+          'Lower slowly all the way back to the mat between repetitions.'
+        ],
+        img: 'assets/posters/medball-6.jpg'
+      }
+    ]
+  },
+
+  backstretch: {
+    id: 'backstretch',
+    kicker: 'Studio Wall Chart 05 · Lumbar Support & Core',
+    title: 'Back Stretch & Relax',
+    subtitle: 'Six supported floor movements using a contoured lumbar arch cushion to open the spine and build resilient core strength.',
+    modality: 'stretching',
+    totalDuration: 12,
+    cadence: '1–3 sets × 30–60s controlled movement · Rest 30–60s between sets',
+    artImage: 'assets/poster-backstretch-art.jpg',
+    footerNote: 'Position the contoured support gently beneath your lower back, hips, or waist. Move slowly and stay completely pain-free.',
+    exercises: [
+      {
+        num: 1,
+        name: 'Lumbar Support Sit-Up',
+        dose: '30–60s · 1–3 sets',
+        seconds: 50,
+        focus: 'Abdominals · Supported Spine',
+        cue: 'Lie on your back with the arch cushion under your lower back, arms crossed on chest, and curl head and shoulders forward.',
+        breath: 'Exhale curling smoothly upward; inhale lowering back over the support.',
+        formTips: [
+          'Keep knees bent with feet flat on the mat and lower body stationary.',
+          'Pause briefly at the top of each curl, then lower slowly with full control.',
+          'Let the cushion cradle your natural lumbar curve without straining your neck.'
+        ],
+        img: 'assets/posters/backstretch-1.jpg'
+      },
+      {
+        num: 2,
+        name: 'Supported Hip Lift',
+        dose: '30–60s · 1–3 sets',
+        seconds: 50,
+        focus: 'Lower Abs · Pelvic Mobility',
+        cue: 'Rest your lower back on the cushion with arms flat at your sides; softly lift hips and draw bent knees toward chest.',
+        breath: 'Exhale curling hips gently upward; inhale returning smoothly to start.',
+        formTips: [
+          'Keep head, shoulders, and arms relaxed and grounded along your sides.',
+          'Start with knees stacked over hips and use smooth core control—not swinging.',
+          'Hold briefly at the top before lowering slowly back onto the arch.'
+        ],
+        img: 'assets/posters/backstretch-2.jpg'
+      },
+      {
+        num: 3,
+        name: 'Back & Hip Extension',
+        dose: '30–60s · 1–3 sets',
+        seconds: 50,
+        focus: 'Lower Back · Glutes · Posture',
+        cue: 'Lie face-down with the cushion beneath your hips; slowly lift both straight arms and legs softly off the floor.',
+        breath: 'Inhale lengthening arms and legs upward; exhale lowering gently to the mat.',
+        formTips: [
+          'Position the arch comfortably under your pelvis/hips so your lower back feels supported.',
+          'Think length through fingertips and toes rather than forcing height.',
+          'Hold cleanly for a calm beat at the top, then return slowly to start.'
+        ],
+        img: 'assets/posters/backstretch-3.jpg'
+      },
+      {
+        num: 4,
+        name: 'Opposite Arm & Leg Raise',
+        dose: '30–60s · 1–3 sets',
+        seconds: 55,
+        focus: 'Cross-Body Back · Glutes',
+        cue: 'Lie face-down with the cushion under your hips; raise one straight arm and the opposite straight leg smoothly off the floor.',
+        breath: 'Exhale reaching opposite arm and leg long; inhale lowering smoothly before switching.',
+        formTips: [
+          'Keep your hips balanced steadily on the support cushion without rolling sideways.',
+          'Lift your gaze only slightly so the back of your neck remains long and relaxed.',
+          'Alternate left and right sides evenly with a brief pause at the top.'
+        ],
+        img: 'assets/posters/backstretch-4.jpg'
+      },
+      {
+        num: 5,
+        name: 'Knee Tuck Plank',
+        dose: '30–60s · 1–3 sets',
+        seconds: 50,
+        focus: 'Full Core · Balance & Control',
+        cue: 'Balance on your lower back over the cushion with limbs extended, then tuck knees toward chest while reaching arms forward.',
+        breath: 'Exhale tucking knees and reaching arms alongside shins; inhale extending long.',
+        formTips: [
+          'Begin with hands and heels hovering lightly off the floor over the lumbar arch.',
+          'Move slowly—control both the tuck-in and the slow extension back out.',
+          'Keep the range compact if your lower back starts to feel fatigued.'
+        ],
+        img: 'assets/posters/backstretch-5.jpg'
+      },
+      {
+        num: 6,
+        name: 'Supported Side Bend',
+        dose: '30–60s / side',
+        seconds: 60,
+        focus: 'Obliques · Lateral Spine',
+        cue: 'Lie on your side over the arch cushion beneath your waist; lift head and shoulders sideways while sliding top hand along thigh.',
+        breath: 'Exhale bending cleanly at the waist; inhale lowering slowly back to start.',
+        formTips: [
+          'Bend the bottom leg gently for stability while keeping the top leg straight.',
+          'Keep hips stacked vertically and lower body calm as you bend laterally.',
+          'Hold briefly at the top of each lift, then complete equal time on both sides.'
+        ],
+        img: 'assets/posters/backstretch-6.jpg'
       }
     ]
   }
