@@ -298,6 +298,10 @@
       weeklyRoutine: JSON.parse(JSON.stringify(ROUTINE_TEMPLATES[0].schedule)),
       completedRoutineToday: {}, // { 'YYYY-MM-DD': { blockId: true } }
       posterChecks: { pilates: {}, stretching: {}, weights: {}, kettlebell: {} },
+      posterOrder: {
+        mobility: ['pilates', 'stretching'],
+        strength: ['weights', 'kettlebell']
+      },
       logs: [],
       barbellLifts: [
         { name: 'Barbell Back Squat', weight: 0, setsReps: '—', sessionsAtWeight: 0 },
@@ -314,6 +318,8 @@
   let currentView = 'today';
   let currentPosterId = 'pilates';
   let posterArtMode = false;
+  let posterReorderMode = false;
+  let dragPosterInfo = null;
   let activeTrainerTab = 'routine';
   let logFilter = 'all';
   let logSearch = '';
@@ -352,8 +358,20 @@
         ...def,
         ...parsed,
         profile: { ...def.profile, ...(parsed.profile || {}) },
-        posterChecks: { ...def.posterChecks, ...(parsed.posterChecks || {}) }
+        posterChecks: { ...def.posterChecks, ...(parsed.posterChecks || {}) },
+        posterOrder: {
+          mobility: Array.isArray(parsed.posterOrder?.mobility) ? [...parsed.posterOrder.mobility] : [...def.posterOrder.mobility],
+          strength: Array.isArray(parsed.posterOrder?.strength) ? [...parsed.posterOrder.strength] : [...def.posterOrder.strength]
+        }
       };
+      // Ensure every poster in STILLFORM_POSTERS appears in its group order
+      if (window.STILLFORM_POSTERS) {
+        Object.values(window.STILLFORM_POSTERS).forEach((p) => {
+          const grp = p.group || 'mobility';
+          if (!merged.posterOrder[grp]) merged.posterOrder[grp] = [];
+          if (!merged.posterOrder[grp].includes(p.id)) merged.posterOrder[grp].push(p.id);
+        });
+      }
       // Clean up any legacy VeloCore / JRNY text in stored logs or weekly routine
       (merged.logs || []).forEach((l) => {
         if (l.title) {
@@ -636,24 +654,43 @@
         .join('');
     }
 
-    // Wall Poster Mini Cards on Dashboard
+    // Wall Poster Mini Cards on Dashboard (Grouped by Stretching & Mobility vs. Weights & Strength)
     const posterCardsEl = document.getElementById('todayPosterCards');
-    const posters = Object.values(window.STILLFORM_POSTERS);
-    posterCardsEl.innerHTML = posters
-      .map(
-        (p) => `
-        <button type="button" class="poster-cell" data-open-poster="${p.id}">
-          <div class="poster-art-crop" style="background-image:url('${p.artImage}');background-size:cover;background-position:center;"></div>
-          <div class="poster-cell-body">
-            <div class="poster-cell-name">${escapeHtml(p.title)}</div>
-            <div class="poster-cell-focus" style="padding-top:2px;">
-              <span>9 moves at a glance</span>
-              <span>~${p.totalDuration}m</span>
+    const groups = window.STILLFORM_POSTER_GROUPS || [
+      { id: 'mobility', label: 'Stretching & Mat Mobility', dotVar: 'var(--mod-stretching)' },
+      { id: 'strength', label: 'Weights & Strength', dotVar: 'var(--ed-warm)' }
+    ];
+    posterCardsEl.innerHTML = groups
+      .map((grp) => {
+        const ids = (state.posterOrder && state.posterOrder[grp.id]) || [];
+        const items = ids.map((id) => window.STILLFORM_POSTERS[id]).filter(Boolean);
+        return `
+          <div>
+            <div class="today-poster-group-head">
+              <span class="poster-group-dot" style="background:${grp.dotVar};"></span>
+              <span>${escapeHtml(grp.label)}</span>
+            </div>
+            <div class="form-grid-2">
+              ${items
+                .map(
+                  (p) => `
+                  <button type="button" class="poster-cell" data-open-poster="${p.id}">
+                    <div class="poster-art-crop" style="background-image:url('${p.artImage}');background-size:cover;background-position:center;"></div>
+                    <div class="poster-cell-body">
+                      <div class="poster-cell-name">${escapeHtml(p.title)}</div>
+                      <div class="poster-cell-focus" style="padding-top:2px;">
+                        <span>9 moves at a glance</span>
+                        <span>~${p.totalDuration}m</span>
+                      </div>
+                    </div>
+                  </button>
+                `
+                )
+                .join('')}
             </div>
           </div>
-        </button>
-      `
-      )
+        `;
+      })
       .join('');
 
     // 1-Tap Quick Log Presets
@@ -957,11 +994,89 @@
 
   /* ==================== RENDER: VIEW 3 — WALL POSTERS ==================== */
 
+  function reorderPosterInGroup(groupId, fromIdx, toIdx) {
+    const arr = state.posterOrder?.[groupId];
+    if (!arr || toIdx < 0 || toIdx >= arr.length || fromIdx === toIdx) return;
+    const [moved] = arr.splice(fromIdx, 1);
+    arr.splice(toIdx, 0, moved);
+    saveState();
+    renderPosters();
+    showToast('Poster order saved');
+  }
+
   function renderPosters() {
     const poster = window.STILLFORM_POSTERS[currentPosterId] || window.STILLFORM_POSTERS.pilates;
-    document.querySelectorAll('#posterSwitchBar .filter-pill').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.poster === poster.id);
-    });
+    const switchBar = document.getElementById('posterSwitchBar');
+    const groups = window.STILLFORM_POSTER_GROUPS || [
+      { id: 'mobility', label: 'Stretching & Mat Mobility', dotVar: 'var(--mod-stretching)' },
+      { id: 'strength', label: 'Weights & Strength', dotVar: 'var(--ed-warm)' }
+    ];
+
+    if (switchBar) {
+      switchBar.innerHTML = groups
+        .map((grp) => {
+          const ids = (state.posterOrder && state.posterOrder[grp.id]) || [];
+          const items = ids.map((id) => window.STILLFORM_POSTERS[id]).filter(Boolean);
+          return `
+            <div class="poster-group-block" data-poster-group="${grp.id}">
+              <div class="poster-group-head">
+                <span class="poster-group-dot" style="background:${grp.dotVar};"></span>
+                <span>${escapeHtml(grp.label)}</span>
+              </div>
+              <div class="poster-pill-row">
+                ${items
+                  .map((p, idx) => {
+                    const isActive = p.id === poster.id;
+                    return `
+                      <div class="poster-pill-item" draggable="true" data-pg="${grp.id}" data-pidx="${idx}" data-pid="${p.id}" title="Drag to reorder within ${escapeHtml(grp.label)}">
+                        ${posterReorderMode ? `<button type="button" class="poster-pill-move" data-poster-move="${grp.id}:${idx}:${idx - 1}" ${idx === 0 ? 'disabled' : ''} aria-label="Move left">&larr;</button>` : ''}
+                        <button type="button" class="filter-pill ${isActive ? 'active' : ''}" data-poster="${p.id}">${idx + 1}. ${escapeHtml(p.title)}</button>
+                        ${posterReorderMode ? `<button type="button" class="poster-pill-move" data-poster-move="${grp.id}:${idx}:${idx + 1}" ${idx === items.length - 1 ? 'disabled' : ''} aria-label="Move right">&rarr;</button>` : ''}
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Wire drag-and-drop reordering within each group
+      switchBar.querySelectorAll('.poster-pill-item').forEach((item) => {
+        item.addEventListener('dragstart', (e) => {
+          dragPosterInfo = { group: item.dataset.pg, idx: Number(item.dataset.pidx) };
+          item.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+        });
+        item.addEventListener('dragend', () => {
+          item.classList.remove('dragging');
+          switchBar.querySelectorAll('.poster-pill-item').forEach((el) => el.classList.remove('drag-over'));
+          dragPosterInfo = null;
+        });
+        item.addEventListener('dragover', (e) => {
+          if (!dragPosterInfo || dragPosterInfo.group !== item.dataset.pg) return;
+          e.preventDefault();
+          item.classList.add('drag-over');
+        });
+        item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
+        item.addEventListener('drop', (e) => {
+          e.preventDefault();
+          item.classList.remove('drag-over');
+          if (!dragPosterInfo || dragPosterInfo.group !== item.dataset.pg) return;
+          const targetIdx = Number(item.dataset.pidx);
+          if (dragPosterInfo.idx !== targetIdx) {
+            reorderPosterInGroup(dragPosterInfo.group, dragPosterInfo.idx, targetIdx);
+          }
+          dragPosterInfo = null;
+        });
+      });
+    }
+
+    const reorderBtn = document.getElementById('togglePosterReorderBtn');
+    if (reorderBtn) {
+      reorderBtn.textContent = posterReorderMode ? 'Done Reordering' : 'Reorder Pills';
+    }
 
     const toggleBtn = document.getElementById('togglePosterViewModeBtn');
     if (toggleBtn) {
@@ -1798,6 +1913,20 @@
         return;
       }
 
+      const posterBtn = e.target.closest('#posterSwitchBar [data-poster]');
+      if (posterBtn) {
+        currentPosterId = posterBtn.dataset.poster;
+        renderPosters();
+        return;
+      }
+
+      const posterMoveBtn = e.target.closest('[data-poster-move]');
+      if (posterMoveBtn) {
+        const [grp, fromStr, toStr] = posterMoveBtn.dataset.posterMove.split(':');
+        reorderPosterInGroup(grp, Number(fromStr), Number(toStr));
+        return;
+      }
+
       const openPosterEl = e.target.closest('[data-open-poster]');
       if (openPosterEl) {
         currentPosterId = openPosterEl.dataset.openPoster;
@@ -2052,11 +2181,9 @@
     });
 
     // Poster controls
-    document.querySelectorAll('#posterSwitchBar .filter-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        currentPosterId = btn.dataset.poster;
-        renderPosters();
-      });
+    document.getElementById('togglePosterReorderBtn')?.addEventListener('click', () => {
+      posterReorderMode = !posterReorderMode;
+      renderPosters();
     });
     document.getElementById('togglePosterViewModeBtn')?.addEventListener('click', () => {
       posterArtMode = !posterArtMode;

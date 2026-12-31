@@ -6,9 +6,15 @@
    3. Small Weights & Basic Barbell
    ========================================================== */
 
+window.STILLFORM_POSTER_GROUPS = [
+  { id: 'mobility', label: 'Stretching & Mat Mobility', dotVar: 'var(--mod-stretching)' },
+  { id: 'strength', label: 'Weights & Strength', dotVar: 'var(--ed-warm)' }
+];
+
 window.STILLFORM_POSTERS = {
   pilates: {
     id: 'pilates',
+    group: 'mobility',
     kicker: 'Studio Wall Chart 01 · Mat Foundation',
     title: 'Basic Floor Pilates',
     subtitle: 'Nine essential mat movements for deep core stability, spine articulation, and calm breath control.',
@@ -158,6 +164,7 @@ window.STILLFORM_POSTERS = {
 
   stretching: {
     id: 'stretching',
+    group: 'mobility',
     kicker: 'Studio Wall Chart 02 · Men\'s Mobility',
     title: 'Stretching for Men',
     subtitle: 'Targeted decompression for the nine areas men carry the most tension: hips, hamstrings, glutes, chest, and spine.',
@@ -307,6 +314,7 @@ window.STILLFORM_POSTERS = {
 
   weights: {
     id: 'weights',
+    group: 'strength',
     kicker: 'Studio Wall Chart 03 · Foundational Strength',
     title: 'Small Weights & Basic Barbell',
     subtitle: 'Nine timeless compound & light-weight lifts for joint resilience, posture, and steady whole-body strength.',
@@ -456,6 +464,7 @@ window.STILLFORM_POSTERS = {
 
   kettlebell: {
     id: 'kettlebell',
+    group: 'strength',
     kicker: 'Studio Wall Chart 04 · Dynamic Strength & Core',
     title: 'Kettlebell Foundations',
     subtitle: 'Nine essential single-kettlebell movements for hip power, shoulder resilience, grip strength, and functional core control.',
