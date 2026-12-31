@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="editorial-theme.css?v=2" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="editorial-theme.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- Compact Tablet & Mobile Header + One-Tap Pill Nav -->
@@ -97,7 +97,7 @@
               </svg>
             </span>
             <span class="nav-label">Wall Posters</span>
-            <span class="nav-count">5</span>
+            <span class="nav-count">4</span>
           </button>
 
           <button type="button" class="nav-item" data-view="trainer">
@@ -161,14 +161,10 @@
           <div class="studio-hero-copy">
             <div>
               <div class="studio-hero-date" id="todayDateLabel">Tuesday</div>
-              <h1 class="studio-hero-title" id="todayGreeting">Good morning.</h1>
-              <blockquote class="studio-hero-quote" id="todayDailyQuote">
-                <p class="studio-hero-quote-text" id="todayQuoteText"></p>
-                <footer class="studio-hero-quote-meta">
-                  <span class="studio-hero-quote-theme" id="todayQuoteTheme"></span>
-                  <cite class="studio-hero-quote-author" id="todayQuoteAuthor"></cite>
-                </footer>
-              </blockquote>
+              <h1 class="studio-hero-title" id="todayGreeting">Good morning in the studio.</h1>
+              <p class="studio-hero-msg" id="todayCoachNote">
+                Five minutes of quiet breath, a few unhurried floor stretches, and steady movement build more lasting strength than rushing ever will.
+              </p>
             </div>
             <div class="header-actions">
               <button type="button" class="btn-primary" id="heroStartQueueBtn">Play My YouTube Queue</button>
@@ -223,7 +219,7 @@
                 </div>
                 <button type="button" class="btn-ghost btn-sm" data-goto="posters">Open All Posters &rarr;</button>
               </div>
-              <div class="form-grid-3" id="todayPosterCards"></div>
+              <div class="form-grid-2" id="todayPosterCards"></div>
             </div>
           </div>
 
@@ -393,7 +389,7 @@
             <div class="page-eyebrow">Quick-Glance Visual Routines</div>
             <h1 class="page-title">Studio Wall Posters</h1>
             <p class="page-subtitle">
-              Every exercise visible at a single glance — click any pose for form cues &amp; a live timer, run the guided flow, or print a clean frame-worthy sheet.
+              All nine exercises visible at a single glance — click any pose for form cues &amp; a live timer, run the guided flow, or print a clean frame-worthy sheet.
             </p>
           </div>
           <div class="header-actions">
@@ -408,8 +404,7 @@
             <button type="button" class="filter-pill active" data-poster="pilates">1. Basic Floor Pilates</button>
             <button type="button" class="filter-pill" data-poster="stretching">2. Stretching for Men</button>
             <button type="button" class="filter-pill" data-poster="weights">3. Small Weights &amp; Basic Barbell</button>
-            <button type="button" class="filter-pill" data-poster="medball">4. Medicine Ball</button>
-            <button type="button" class="filter-pill" data-poster="backstretch">5. Back Stretch &amp; Relax</button>
+            <button type="button" class="filter-pill" data-poster="kettlebell">4. Kettlebell Foundations</button>
           </div>
           <div class="header-actions">
             <button type="button" class="btn-ghost btn-sm" id="resetPosterChecksBtn">Clear Checks</button>
@@ -1213,8 +1208,7 @@
             <option value="poster:pilates">Poster: Basic Floor Pilates</option>
             <option value="poster:stretching">Poster: Stretching for Men</option>
             <option value="poster:weights">Poster: Small Weights &amp; Basic Barbell</option>
-            <option value="poster:medball">Poster: Medicine Ball</option>
-            <option value="poster:backstretch">Poster: Back Stretch &amp; Relax</option>
+            <option value="poster:kettlebell">Poster: Kettlebell Foundations</option>
             <option value="studio:queue">Open YouTube Queue</option>
             <option value="trainer:velocore">Open Bowflex Bike</option>
           </select>
@@ -1299,7 +1293,7 @@
 
   <div class="toast hidden" id="toastBox" role="status" aria-live="polite"></div>
 
-  <script src="palette-bar.js?v=2"></script>
+  <script src="palette-bar.js?v=1"></script>
   <script src="posters-data.js?v=2"></script>
   <script src="health-sync.js?v=4"></script>
   <script src="app.js?v=6"></script>
